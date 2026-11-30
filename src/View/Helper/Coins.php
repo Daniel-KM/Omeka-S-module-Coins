@@ -3,7 +3,7 @@
 namespace Coins\View\Helper;
 
 use Laminas\View\Helper\AbstractHelper;
-use Omeka\Api\Representation\ItemRepresentation;
+use Omeka\Api\Representation\AbstractResourceEntityRepresentation;
 
 /**
  * COinS
@@ -14,9 +14,9 @@ use Omeka\Api\Representation\ItemRepresentation;
 class Coins extends AbstractHelper
 {
     /**
-     * Return a COinS span tag for every passed item.
+     * Return a COinS span tag for every passed resource (item, digital object).
      *
-     * @param ItemRepresentation|ItemRepresentation[] $items One or multiple item representations.
+     * @param AbstractResourceEntityRepresentation|AbstractResourceEntityRepresentation[] $items
      * @return string
      */
     public function __invoke($items)
@@ -33,12 +33,12 @@ class Coins extends AbstractHelper
     }
 
     /**
-     * Build and return the COinS span tag for the specified item.
+     * Build and return the COinS span tag for the specified resource.
      *
-     * @param ItemRepresentation $item
+     * @param AbstractResourceEntityRepresentation $item
      * @return string
      */
-    protected function getCoins(ItemRepresentation $item)
+    protected function getCoins(AbstractResourceEntityRepresentation $item)
     {
         $coins = [];
 

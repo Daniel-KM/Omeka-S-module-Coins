@@ -24,40 +24,40 @@ class Module extends AbstractModule
 
     public function attachListeners(SharedEventManagerInterface $sharedEventManager)
     {
-        $sharedEventManager->attach(
+        // The controllers of DigitalObject are attached even when the module is
+        // not installed: the identifiers are never triggered then.
+        $controllers = [
             'Omeka\Controller\Site\Item',
-            'view.show.after',
-            [$this, 'displayCoinsShow']
-        );
-        $sharedEventManager->attach(
-            'Omeka\Controller\Site\Item',
-            'view.browse.after',
-            [$this, 'displayCoinsBrowse']
-        );
-        $sharedEventManager->attach(
             'Omeka\Controller\Admin\Item',
-            'view.show.after',
-            [$this, 'displayCoinsShow']
-        );
-        $sharedEventManager->attach(
-            'Omeka\Controller\Admin\Item',
-            'view.browse.after',
-            [$this, 'displayCoinsBrowse']
-        );
+            'DigitalObject\Controller\Site\DigitalObject',
+            'DigitalObject\Controller\Admin\DigitalObject',
+        ];
+        foreach ($controllers as $controller) {
+            $sharedEventManager->attach(
+                $controller,
+                'view.show.after',
+                [$this, 'displayCoinsShow']
+            );
+            $sharedEventManager->attach(
+                $controller,
+                'view.browse.after',
+                [$this, 'displayCoinsBrowse']
+            );
+        }
     }
 
     public function displayCoinsShow(Event $event)
     {
         $view = $event->getTarget();
-        $item = $view->item;
-        echo $view->coins($item);
+        $resource = $view->resource ?: $view->item;
+        if ($resource) {
+            echo $view->coins($resource);
+        }
     }
 
     public function displayCoinsBrowse(Event $event)
     {
         $view = $event->getTarget();
-        foreach ($view->items as $item) {
-            echo $view->coins($item);
-        }
+        echo $view->coins($view->resources ?: ($view->items ?: []));
     }
 }

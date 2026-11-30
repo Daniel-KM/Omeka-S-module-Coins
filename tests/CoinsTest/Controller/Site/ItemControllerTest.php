@@ -2,8 +2,8 @@
 
 namespace CoinsTest\Controller\Site;
 
+use CommonTest\AbstractHttpControllerTestCase;
 use CoinsTest\CoinsTestTrait;
-use Omeka\Test\AbstractHttpControllerTestCase;
 
 /**
  * Tests for COinS on site item pages.

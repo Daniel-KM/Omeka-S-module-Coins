@@ -10,6 +10,9 @@ COinS module for Omeka S
 (or [Z39.88-2004]) in the html code of the items, so they can be fetched
 automatically in bibliographic tools such as [Zotero].
 
+The COinS are added to the pages of the items and, when the module
+[Digital Object] is installed, to the pages of the digital objects.
+
 This [Omeka S] module is a rewrite of [COinS plugin for Omeka] and
 intends to provide the same features as the original plugin.
 
@@ -68,7 +71,7 @@ Copyright
 
 * Copyrigh Roy Rosenzweig Center for History and New Media, 2007-2012
 * Copright BibLibre, 2016-2017
-* Copright Daniel Berthereau, 2018-2021 (see [Daniel-KM] on GitLab)
+* Copright Daniel Berthereau, 2018-2026 (see [Daniel-KM] on GitLab)
 
 
 [COinS]: https://github.com/biblibre/omeka-s-module-Coins
@@ -76,6 +79,7 @@ Copyright
 [COinS plugin for Omeka]: http://omeka.org/add-ons/plugins/coins/
 [Omeka S]: https://github.com/omeka/omeka-s
 [Zotero]: https://zotero.org
+[Digital Object]: https://gitlab.com/Daniel-KM/Omeka-S-module-DigitalObject
 [Api Info]: https://gitlab.com/Daniel-KM/Omeka-S-module-ApiInfo
 [Installing a module]: https://omeka.org/s/docs/user-manual/modules/#installing-modules
 [module issues]: https://gitlab.com/Daniel-KM/Omeka-S-module-Coins/-/issues
